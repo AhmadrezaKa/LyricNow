@@ -9,6 +9,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>LyricNow</RootNamespace>
+    <!-- Shown on the exe, its shortcuts and the window. -->
+    <ApplicationIcon>Assets\LyricNow.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>

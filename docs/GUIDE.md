@@ -41,24 +41,26 @@ cd LyricNow
 
 ---
 
-## 4. Build the app
+## 4. Install the app
 
 From the `LyricNow` folder, run:
 
 ```powershell
-dotnet publish src/LyricNow -c Release -r win-x64 --self-contained false -o publish
+powershell -ExecutionPolicy Bypass -File scripts\install.ps1
 ```
 
-When it finishes, the app is at `publish\LyricNow.exe`.
-
-> **Tip:** Keep the `publish` folder where it is (or move it somewhere permanent, like `C:\Apps\LyricNow`) *before* turning on "Start with Windows" in step 7. That setting remembers the exact location of the exe.
+This builds the app and:
+- puts a single `LyricNow.exe` in `%LOCALAPPDATA%\Programs\LyricNow`
+- adds **LyricNow** to the Start menu (press Win, type "LyricNow") and to your desktop. Add `-NoDesktopShortcut` if you don't want the desktop one.
+- turns on **start with Spotify** (see step 7). Add `-NoAutostart` to the command if you don't want that.
+- starts the widget
 
 ---
 
 ## 5. First run
 
 1. Open Spotify and play a song.
-2. Double-click `publish\LyricNow.exe`.
+2. The installer has already started LyricNow. Later you can start it from the Start menu: **LyricNow**.
 3. The widget appears in the **bottom-right corner** of your screen:
 
    ```
@@ -128,34 +130,29 @@ Found lyrics are saved on your PC so each song is only looked up once.
 
 ---
 
-## 7. Show it automatically with Spotify (optional)
+## 7. Show it automatically with Spotify
 
-1. Right-click the widget.
-2. Tick **Start hidden with Windows (show when Spotify opens)**.
+The installer turns this on for you. To change it, right-click the widget and tick or untick **Start hidden with Windows (show when Spotify opens)**.
 
-From then on:
+While it's on:
 - LyricNow starts **invisibly** when you log in to Windows.
 - The widget **appears when you open Spotify** and **hides when you close it**.
 - It uses almost no resources while waiting.
-
-To turn it off, right-click the widget and untick the same option.
 
 ---
 
 ## 8. Updating to a newer version
 
-1. Right-click the widget → **Exit**.
-2. Get the latest code: `git pull` (or download the ZIP again).
-3. Run the build command from step 4 again. It overwrites `publish\LyricNow.exe`, so the startup setting keeps working.
+1. Get the latest code: `git pull` (or download the ZIP again).
+2. Run the install command from step 4 again. It closes the running widget, replaces the exe and starts it again.
 
 ---
 
 ## 9. Uninstalling
 
-1. Right-click the widget and **untick** "Start hidden with Windows".
-2. Right-click → **Exit**.
-3. Delete the `LyricNow` folder.
-4. (Optional) Delete saved settings and the lyrics cache: press **Win + R**, type `%LOCALAPPDATA%\LyricNow` and delete that folder.
+1. Run `powershell -ExecutionPolicy Bypass -File scripts\install.ps1 -Uninstall`. This removes the app, the Start menu shortcut and the startup entry.
+2. Delete the `LyricNow` code folder.
+3. (Optional) Delete saved settings and the lyrics cache: press **Win + R**, type `%LOCALAPPDATA%\LyricNow` and delete that folder.
 
 ---
 
@@ -170,11 +167,11 @@ Use the **−/+** buttons. If it's the same on every song, let the developer kno
 **I don't see the widget after logging in.**
 That's expected: in startup mode it stays hidden until Spotify opens.
 
-**Double-clicking the exe does nothing.**
+**Starting LyricNow from the Start menu does nothing.**
 LyricNow is probably already running hidden (from startup). Open Spotify and it will appear. Only one copy can run at a time.
 
-**"Start with Windows" stopped working after moving the folder.**
-Untick and re-tick the option from the exe's new location.
+**Starting with Spotify stopped working.**
+Run the install command from step 4 again. It restores the startup entry.
 
 **Where are my settings stored?**
 `%LOCALAPPDATA%\LyricNow\settings.json` (position and timing fixes) and `%LOCALAPPDATA%\LyricNow\cache\` (saved lyrics).

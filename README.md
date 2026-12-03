@@ -33,8 +33,10 @@ dotnet run --project src/LyricNow
 - Right-click → **Start hidden with Windows (show when Spotify opens)** makes LyricNow start quietly at login and appear only alongside Spotify. Other menu items: **Style**, **Lyrics timing**, **Also search Genius for lyrics**, **Live songs: use studio lyrics when needed**, **Reset position**, **Exit**.
 - Only one copy runs at a time.
 
-To build a standalone exe:
+To install it as an app (single exe in `%LOCALAPPDATA%\Programs\LyricNow`, Start menu and desktop shortcut, starts with Spotify):
 
 ```
-dotnet publish src/LyricNow -c Release -r win-x64 --self-contained false -o publish
+powershell -ExecutionPolicy Bypass -File scripts\install.ps1
 ```
+
+Run it again to update. Options: `-NoAutostart` (don't start with Spotify), `-NoDesktopShortcut`, `-Uninstall`.
