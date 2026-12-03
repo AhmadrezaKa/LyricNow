@@ -64,7 +64,7 @@ public partial class MainWindow : Window
     public MainWindow(bool backgroundMode)
     {
         _backgroundMode = backgroundMode;
-        _lyricsService = new LyricsService(() => _settings.UseGenius);
+        _lyricsService = new LyricsService(() => _settings.UseGenius, () => _settings.LiveUsesStudioLyrics);
 
         InitializeComponent();
         BuildStyleMenu();
@@ -531,6 +531,7 @@ public partial class MainWindow : Window
         foreach (MenuItem item in StyleMenu.Items)
             item.IsChecked = (WidgetTheme)item.Tag == _theme.Theme;
         GeniusItem.IsChecked = _settings.UseGenius;
+        LiveStudioItem.IsChecked = _settings.LiveUsesStudioLyrics;
         AutostartItem.IsChecked = Autostart.IsEnabled;
     }
 
@@ -542,6 +543,17 @@ public partial class MainWindow : Window
 
         // If the current song had nothing, try again with the new set of sources.
         if (_track is not null && _lyrics is null)
+            OnTrackChanged(_track, _cover);
+    }
+
+    private void OnToggleLiveStudio(object sender, RoutedEventArgs e)
+    {
+        _settings.LiveUsesStudioLyrics = LiveStudioItem.IsChecked;
+        _settings.Save();
+        _lyricsService.ForgetMisses();
+
+        // A live song playing now may get different lyrics with the new setting.
+        if (_track is { IsLive: true })
             OnTrackChanged(_track, _cover);
     }
 

@@ -17,20 +17,22 @@ public sealed class LyricsService
     // Synced-capable providers first: once only plain-text providers remain, the first plain result wins.
     private readonly List<ILyricsProvider> _providers;
     private readonly Func<bool> _useGenius;
+    private readonly Func<bool> _useStudioForLive;
 
     // Tracks nobody had lyrics for; kept in memory only so they're retried on the next app start.
     private readonly HashSet<string> _notFound = [];
 
-    public LyricsService(Func<bool> useGenius)
+    public LyricsService(Func<bool> useGenius, Func<bool> useStudioForLive)
     {
         _useGenius = useGenius;
+        _useStudioForLive = useStudioForLive;
 
         var http = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
         // LRCLIB asks clients to identify themselves.
         http.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("LyricNow", "0.1"));
         http.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("(https://github.com/AhmadrezaKa/LyricNow)"));
 
-        _providers = [new LrcLibProvider(http), new GeniusProvider(http), new LyricsOvhProvider(http)];
+        _providers = [new LrcLibProvider(http, useStudioForLive), new GeniusProvider(http), new LyricsOvhProvider(http)];
     }
 
     /// <summary>Call when the set of sources changes, so songs that had no lyrics are searched again.</summary>
@@ -38,10 +40,12 @@ public sealed class LyricsService
 
     public async Task<LyricsResult?> FindAsync(TrackInfo track, CancellationToken ct)
     {
-        if (_notFound.Contains(track.Key))
+        // Live songs are cached separately per setting, so switching it gives the other result instead of the cached one.
+        var key = track.IsLive && _useStudioForLive() ? track.Key + "|studio" : track.Key;
+        if (_notFound.Contains(key))
             return null;
 
-        var cachePath = Path.Combine(CacheDir, Hash(track.Key) + ".json");
+        var cachePath = Path.Combine(CacheDir, Hash(key) + ".json");
         if (TryReadCache(cachePath) is { } cached)
             return cached;
 
@@ -82,11 +86,16 @@ public sealed class LyricsService
         }
 
         if (best is not null)
-            WriteCache(cachePath, best);
+        {
+            // If a source failed (LRCLIB is sometimes overloaded), it may have had better lyrics,
+            // so show this result but look again next time.
+            if (lastError is null)
+                WriteCache(cachePath, best);
+        }
         else if (lastError is not null)
             throw lastError; // network trouble: don't remember this track as "no lyrics"
         else
-            _notFound.Add(track.Key);
+            _notFound.Add(key);
 
         return best;
     }

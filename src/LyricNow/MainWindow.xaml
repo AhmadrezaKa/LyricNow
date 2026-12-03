@@ -56,6 +56,10 @@
                           Header="Also search Genius for lyrics"
                           IsCheckable="True"
                           Click="OnToggleGenius" />
+                <MenuItem x:Name="LiveStudioItem"
+                          Header="Live songs: use studio lyrics when needed"
+                          IsCheckable="True"
+                          Click="OnToggleLiveStudio" />
                 <Separator />
                 <MenuItem x:Name="AutostartItem"
                           Header="Start hidden with Windows (show when Spotify opens)"

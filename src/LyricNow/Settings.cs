@@ -18,6 +18,9 @@ public sealed class Settings
     /// <summary>Also search Genius (plain lyrics, wide coverage including Persian songs).</summary>
     public bool UseGenius { get; set; } = true;
 
+    /// <summary>Live recordings without synced lyrics of their own use the studio version's.</summary>
+    public bool LiveUsesStudioLyrics { get; set; } = true;
+
     /// <summary>Timing offset in seconds per track key; positive shows lyrics sooner.</summary>
     public Dictionary<string, double> TrackOffsets { get; set; } = [];
 

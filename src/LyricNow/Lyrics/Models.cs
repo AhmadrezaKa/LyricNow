@@ -4,6 +4,8 @@ public sealed record TrackInfo(string Title, string Artist, string Album, TimeSp
 {
     /// <summary>Identity of a track, ignoring duration (which can arrive late from the media session).</summary>
     public string Key => $"{Artist}|{Title}|{Album}".ToLowerInvariant();
+
+    public bool IsLive => TitleCleaner.IsLive(Title, Album);
 }
 
 public sealed record LyricLine(TimeSpan Time, string Text);

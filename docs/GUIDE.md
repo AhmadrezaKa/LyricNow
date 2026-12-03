@@ -83,6 +83,7 @@ If Spotify isn't open yet, the widget says **"Waiting for Spotify…"** and pick
 | Change the look | Right-click → **Style** → Classic, Frosted, Floating, Karaoke or Strip. Your choice is remembered. |
 | Fix lyrics that are early/late | Hover over the widget. Small **−** and **+** buttons appear bottom-left. Each click shifts by 0.5 s. **+** shows lyrics sooner, **−** shows them later. Saved per song. (The Floating and Strip styles hide these buttons; use right-click → **Lyrics timing** instead.) |
 | Undo a timing fix | Right-click → **Lyrics timing** → **Reset timing for this song** |
+| Live versions | When a live song has no synced lyrics of its own, LyricNow uses the studio version's (bottom-right shows "LRCLIB · studio version"). Live intros are often longer, so use **−/+** once; it's remembered. To use only the live recording's own lyrics, right-click → untick **Live songs: use studio lyrics when needed**. |
 | Put it back in the corner | Right-click → **Reset position** |
 | Close it | Right-click → **Exit** |
 

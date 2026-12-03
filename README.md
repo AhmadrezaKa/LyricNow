@@ -12,6 +12,7 @@ A small always-on-top widget that shows the lyric line currently playing in Spot
   4. Otherwise: "No lyrics found"
 - Persian/Arabic letter variants (ي/ی, ك/ک, …) are treated as equal when matching, and Persian lines are shown right-to-left.
 - If only unsynced lyrics exist, lines are spread evenly over the song and marked "timing approximate".
+- Live recordings ("- Live At Pompeii 2016", "(Live)", albums like "Live at …") use their own synced lyrics when LRCLIB has them, otherwise the studio version's (shown as "LRCLIB · studio version"; use the timing buttons if the live intro is longer). Can be turned off from the right-click menu.
 - Results are cached in `%LOCALAPPDATA%\LyricNow\cache`.
 
 ## Styles
@@ -29,7 +30,7 @@ dotnet run --project src/LyricNow
 - Drag the widget to move it (its position is remembered).
 - Hover to reveal small **−/+** buttons that shift the lyric timing by 0.5 s (also under right-click → **Lyrics timing**). The adjustment is remembered per song.
 - The widget is visible while Spotify runs and hides when Spotify closes.
-- Right-click → **Start hidden with Windows (show when Spotify opens)** makes LyricNow start quietly at login and appear only alongside Spotify. Other menu items: **Style**, **Lyrics timing**, **Also search Genius for lyrics**, **Reset position**, **Exit**.
+- Right-click → **Start hidden with Windows (show when Spotify opens)** makes LyricNow start quietly at login and appear only alongside Spotify. Other menu items: **Style**, **Lyrics timing**, **Also search Genius for lyrics**, **Live songs: use studio lyrics when needed**, **Reset position**, **Exit**.
 - Only one copy runs at a time.
 
 To build a standalone exe:

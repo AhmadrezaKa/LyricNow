@@ -23,6 +23,17 @@ public static partial class TitleCleaner
     [GeneratedRegex(@"[^\p{L}\p{N}]+")]
     private static partial Regex NonAlphanumeric();
 
+    // "Live" only counts in a suffix or tag, so songs like "Live and Let Die" aren't caught.
+    [GeneratedRegex(@"(\s-\s.*|[\(\[][^\)\]]*)\blive\b", RegexOptions.IgnoreCase)]
+    private static partial Regex LiveTag();
+
+    [GeneratedRegex(@"^live\s+(at|in|from)\b", RegexOptions.IgnoreCase)]
+    private static partial Regex LiveAlbum();
+
+    /// <summary>True for live recordings: "Song - Live At Pompeii 2016", "Song (Live)", or an album like "Live at Pompeii".</summary>
+    public static bool IsLive(string title, string album) =>
+        LiveTag().IsMatch(title) || LiveTag().IsMatch(album) || LiveAlbum().IsMatch(album);
+
     public static string CleanTitle(string title)
     {
         var cleaned = DashSuffix().Replace(title, "");
